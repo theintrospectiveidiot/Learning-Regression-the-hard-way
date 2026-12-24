@@ -1,25 +1,33 @@
 import random
-X = [x for x in range(1, 11)]
+X = [random.randrange(1, 10000) for x in range(0, 100)]
 Y = [2 * x + 1 for x in X]
 
-L = lambda m, b, n: sum([(y - (m * x) - b) ** 2 for (y, x) in zip(Y, X)]) / n
+# standardizing
+n = len(X)
+mu = sum(X) / n
+sd = (sum([(x - mu) ** 2 for x in X]) / n) ** 0.5
+Z = [(x - mu) / sd for x in X]
 
-eps = 1e-9
-eta = 0.02
+L = lambda m, b, n: sum([(y - (m * x) - b) ** 2 for (y, x) in zip(Y, Z)]) / n
+
+eps = 1e-6
+eta = 0.1
 dLdm = lambda m, b, n: (L(m + eps, b, n) - L(m, b, n)) / eps
 dLdb = lambda m, b, n: (L(m, b + eps, n) - L(m, b, n)) / eps
 
-def algo(Y: list, X: list):
+def algo():
     m = random.randint(1, 100) 
     b = random.randint(1, 100)
     n = len(X)
     mse = L(m, b, n)
     count = 0
     while mse > 1e-9:
+        if count % 500 == 0:
+            print(f"m: {m / sd:.3f} | b: {b - m * mu / sd:.3f} | mse: {mse}")
         m -= eta * dLdm(m, b, n)
         b -= eta * dLdb(m, b, n)
         mse = L(m, b, n)
         count += 1
-    print(f"Y = {m:.2f} * X + {b:.2f} after {count} iterations")
+    print(f"Y = {m / sd:.2f} * X + {b - m * mu / sd:.2f} after {count} iterations")
 
-algo(Y, X)
+algo()
