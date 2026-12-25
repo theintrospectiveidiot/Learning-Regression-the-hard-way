@@ -5,5 +5,5 @@ just a innocent lil repository for having fun with ml stuff, no serious stuff go
 purely experimental and cool-ish driven style of code
 
 ### P. S. 
-- the old stuff was in C, the ew stuff is prolly going to be in python, cuz i am now comfortable with python
-- this is not a hard way anymore then i guess
+- the old stuff was in C, the new stuff is prolly going to be in python
+- this is not a "hard" way anymore then i guess
